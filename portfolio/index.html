@@ -1,0 +1,297 @@
+<title>Omar Alsahhar — Closer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a closer's call sheet. Left-aligned editorial column, a scoreboard strip, a ledger-style experience log, an interactive objection deck, a time-zone call schedule. */
+:root{
+  --bg:#F3F4F7; --surface:#FFFFFF; --ink:#0D1424; --muted:#5A6377; --line:#DCE0E8;
+  --accent:#2448E8; --accent-soft:#E6EBFF; --won:#0F8A5F; --won-soft:#E3F4EC;
+  --fill:#FFF4C7; --fill-line:#C9A227;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B0F1A; --surface:#121829; --ink:#EDF0F7; --muted:#9AA3B8; --line:#242C42;
+  --accent:#7B93FF; --accent-soft:#1B2550; --won:#3DD39A; --won-soft:#0F2C22;
+  --fill:#3A3110; --fill-line:#C9A227; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0B0F1A; --surface:#121829; --ink:#EDF0F7; --muted:#9AA3B8; --line:#242C42;
+  --accent:#7B93FF; --accent-soft:#1B2550; --won:#3DD39A; --won-soft:#0F2C22;
+  --fill:#3A3110; --fill-line:#C9A227; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:48px 72px;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fill{background:var(--fill);border-bottom:1.5px dashed var(--fill-line);padding:0 4px;border-radius:3px;white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+.hero > *{min-width:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:var(--won);background:var(--won-soft);padding:6px 12px;border-radius:999px;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--won);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:56ch;margin-top:20px}
+.contact{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--line);padding-left:20px}
+.contact .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.contact .row span:first-child{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-top:2px}
+.btn{font:600 15px var(--body);border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--accent);color:#fff;margin-top:8px;align-self:flex-start}
+.btn:hover{filter:brightness(1.08)}
+.copied{font-family:var(--mono);font-size:12px;color:var(--won);min-height:1em}
+
+/* scoreboard */
+.board{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:6px}
+.stat + .stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat b{font-family:var(--display);font-size:clamp(32px,4.4vw,48px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* section heads */
+.sec{display:grid;grid-template-columns:220px 1fr;gap:32px}
+.sec > *{min-width:0}
+.sec h2{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.sec .label{margin-bottom:10px;display:block}
+
+/* ledger */
+.ledger{display:flex;flex-direction:column}
+.entry{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding-block:24px;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0;padding-top:0}
+.entry h3{font-size:22px;font-weight:700}
+.entry .where{color:var(--muted);font-size:15px}
+.entry .when{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.entry ul{grid-column:1/-1;margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.entry li::marker{color:var(--accent)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--won-soft);color:var(--won);margin-left:8px;vertical-align:middle}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.step{background:var(--surface);padding:20px;display:flex;flex-direction:column;gap:6px}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.step b{font-family:var(--display);font-size:19px}
+.step p{font-size:14.5px;color:var(--muted)}
+
+/* objections */
+.deck{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+.deck > *{min-width:0}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tabs button{font:500 15px var(--body);text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.bubble{font-family:var(--display);font-size:24px;font-weight:600;line-height:1.25}
+.bubble::before{content:"Prospect";display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-bottom:6px}
+.reply{border-left:3px solid var(--accent);padding-left:16px;font-size:16.5px}
+.reply::before{content:"My response";display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.why{font-size:14px;color:var(--muted)}
+
+/* aloft */
+.aloft{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.aloft > *{min-width:0}
+.aloft .label{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.aloft h2{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em;margin:8px 0 14px}
+.aloft p{color:color-mix(in srgb,var(--bg) 80%,transparent);max-width:52ch}
+.aloft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.aloft li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.aloft li::before{content:"↗";color:var(--accent);font-family:var(--mono)}
+.mock{background:color-mix(in srgb,var(--bg) 8%,transparent);border:1px solid color-mix(in srgb,var(--bg) 18%,transparent);border-radius:14px;padding:18px;font-family:var(--mono);font-size:13px;display:flex;flex-direction:column;gap:10px}
+.mock .q{opacity:.75}
+.mock .a{color:var(--accent)}
+.mock .score{display:flex;justify-content:space-between;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);padding-top:10px;opacity:.85}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.skills > div{display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+
+/* schedule */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.win{color:var(--won);font-weight:600}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+footer{border-top:2px solid var(--ink);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+
+@media (max-width:820px){
+  .hero,.sec,.deck,.aloft{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps,.skills{grid-template-columns:1fr}
+  .tabs{flex-direction:row;flex-wrap:wrap}
+  .sec{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="status"><span class="dot"></span>Open to closer &amp; setter roles</div>
+      <h1>I close<br><em>high-ticket</em> offers.</h1>
+      <p class="lede">I've been on both sides of the call. For 3 years I sold my own online fitness coaching program, and I've cold-called businesses to sell websites and AI automation. I'm also building Aloft, an AI tool for practising objection handling. I take calls in your prospects' prime hours.</p>
+    </div>
+    <aside class="contact" aria-label="Contact">
+      <div class="row"><span>Name</span><strong>Omar Alsahhar</strong></div>
+      <div class="row"><span>Based</span><span>Sydney, Australia · Remote</span></div>
+      <div class="row"><span>Email</span><span id="email">omar.alsahhar@gmail.com</span></div>
+      <div class="row"><span>Phone</span><span class="fill">[+61 4xx xxx xxx]</span></div>
+      <div class="row"><span>LinkedIn</span><span class="fill">[linkedin.com/in/…]</span></div>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </aside>
+  </header>
+
+  <section class="board" aria-label="Highlights">
+    <div class="stat"><b>3 yrs</b><span>running a full sales cycle solo</span></div>
+    <div class="stat"><b>5</b><span>coaching clients closed in 9 months</span></div>
+    <div class="stat"><b>1st</b><span>sales call I ever took: closed</span></div>
+    <div class="stat"><b>B2C + B2B</b><span>coaching, websites &amp; AI automation</span></div>
+  </section>
+
+  <section class="sec">
+    <div><span class="label">Track record</span><h2>Experience</h2></div>
+    <div class="ledger">
+      <article class="entry">
+        <div><h3>Founder &amp; Sales Lead <span class="tag">Closer</span></h3><div class="where"><span class="fill">[Brand name]</span> · Online Fitness Coaching · Remote</div></div>
+        <div class="when"><span class="fill">[2023]</span> – Present</div>
+        <ul>
+          <li>Ran every stage of the sales cycle myself: generating leads through content and DMs, qualifying, discovery, closing on Zoom/phone, collecting payment and onboarding.</li>
+          <li>Closed 5 high-ticket coaching clients over 9 months at <span class="fill">[A$X]</span> per program, including the very first sales call I ever took.</li>
+          <li>Built my own call framework (discovery → pain → gap → offer → objections → close) and refined it by reviewing my calls.</li>
+          <li>Handled price, timing, "need to think about it", partner-approval and trust objections without discounting the offer.</li>
+          <li>Tracked leads, follow-ups, show-ups and outcomes in a CRM (<span class="fill">[GoHighLevel / HubSpot / Notion]</span>) and ran follow-up sequences to recover no-shows and maybes.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div><h3>Business Development &amp; Outbound Sales <span class="tag">Setter + Closer</span></h3><div class="where">Websites &amp; AI Automation Services · Freelance</div></div>
+        <div class="when"><span class="fill">[2024]</span> – Present</div>
+        <ul>
+          <li>Prospected and cold-called small businesses, opening conversations from zero and generating real interest in websites and AI automation.</li>
+          <li>Booked and ran discovery calls, found the operational pain (missed leads, manual admin, weak online presence) and pitched a solution with a clear ROI.</li>
+          <li>Won <span class="fill">[X]</span> clients from cold outreach and managed each deal from first call to signed project.</li>
+          <li>Turned technical offers (automation, AI tools) into plain business outcomes that non-technical owners understood and bought.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div><span class="label">How I run a call</span><h2>My process</h2></div>
+    <div class="steps">
+      <div class="step"><span class="n">Step 1</span><b>Pre-call prep</b><p>Review the application, intake form and any DMs. Know their goal before saying hello.</p></div>
+      <div class="step"><span class="n">Step 2</span><b>Discovery</b><p>Find where they are, where they want to be and what it's costing them to stay stuck.</p></div>
+      <div class="step"><span class="n">Step 3</span><b>Qualify</b><p>Check fit, urgency, decision-maker and budget before pitching. I don't sell to people the offer can't help.</p></div>
+      <div class="step"><span class="n">Step 4</span><b>Present</b><p>Tie the offer to the gaps they named, in their words.</p></div>
+      <div class="step"><span class="n">Step 5</span><b>Handle objections</b><p>Get to the real concern underneath the first one, and handle it calmly.</p></div>
+      <div class="step"><span class="n">Step 6</span><b>Close &amp; hand off</b><p>Take payment (in full, deposit or plan), log it in the CRM and pass a clean onboarding handoff to the team.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div><span class="label">Objection handling</span><h2>How I answer objections</h2></div>
+    <div class="deck">
+      <div class="tabs" role="tablist" aria-label="Objections" id="tabs"></div>
+      <div class="card" role="tabpanel" id="panel" aria-live="polite">
+        <div class="bubble" id="obj"></div>
+        <div class="reply" id="resp"></div>
+        <div class="why" id="why"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aloft" aria-label="Aloft project">
+    <div>
+      <span class="label">Side project · In development</span>
+      <h2>Aloft</h2>
+      <p>An AI tool I'm building that helps salespeople get better at objection handling. You practise against realistic prospect pushback and get feedback on your responses. I built it because I wanted it for my own calls, and it shows I study the craft rather than just do it.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="mock" aria-label="Example Aloft exchange">
+        <div class="q">PROSPECT › "I've tried coaching before and it didn't work."</div>
+        <div class="a">YOU › "That makes sense. What was missing last time?"</div>
+        <div class="score"><span>Tone: calm</span><span>Question-led ✓</span></div>
+      </div>
+      <ul>
+        <li>Objection scenarios based on real high-ticket calls</li>
+        <li>Feedback on how each response is framed</li>
+        <li><span class="fill">[Demo link / screenshot]</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div><span class="label">Toolkit</span><h2>Skills &amp; tools</h2></div>
+    <div class="skills">
+      <div><span class="label">Selling</span><div class="chips">
+        <span class="chip">Consultative selling</span><span class="chip">Discovery &amp; qualification</span><span class="chip">Objection handling</span><span class="chip">Tonality &amp; rapport</span><span class="chip">Closing on Zoom &amp; phone</span><span class="chip">Payment plans &amp; deposits</span><span class="chip">Follow-up &amp; no-show recovery</span>
+      </div></div>
+      <div><span class="label">Prospecting</span><div class="chips">
+        <span class="chip">Cold calling</span><span class="chip">DM setting</span><span class="chip">Cold email</span><span class="chip">Lead qualification</span><span class="chip">Appointment setting</span><span class="chip">Inbound &amp; outbound</span>
+      </div></div>
+      <div><span class="label">Tools · edit to match yours</span><div class="chips">
+        <span class="chip">CRM pipelines</span><span class="chip">GoHighLevel</span><span class="chip">HubSpot</span><span class="chip">Zoom</span><span class="chip">Calendly</span><span class="chip">Slack</span><span class="chip">Google Sheets KPI tracking</span><span class="chip">AI automation</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div><span class="label">Availability</span><h2>When I take calls</h2></div>
+    <div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>My shift (Sydney)</th><th>UK</th><th>Dubai</th><th>US Eastern</th><th>US Pacific</th></tr></thead>
+          <tbody>
+            <tr><td>Mon–Fri 6:30–11:30pm</td><td class="win">7:30am–12:30pm</td><td class="win">11:30am–4:30pm</td><td>2:30–7:30am</td><td>11:30pm–4:30am</td></tr>
+            <tr><td>Sat 5am–midnight</td><td class="win">Fri 6pm – Sat 1pm</td><td class="win">Fri 10pm – Sat 5pm</td><td class="win">Fri 1pm – Sat 8am</td><td class="win">Fri 10am – Sat 5am</td></tr>
+            <tr><td>Sun 5am–midnight</td><td class="win">Sat 6pm – Sun 1pm</td><td class="win">Sat 10pm – Sun 5pm</td><td class="win">Sat 1pm – Sun 8am</td><td class="win">Sat 10am – Sun 5am</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Times are for Australian daylight saving (AEDT, until April). Green means a normal booking window for that market. Australian prospects: every weeknight and all weekend.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Omar Alsahhar · High-ticket closer &amp; setter</span>
+    <span>Recordings and references available on request</span>
+  </footer>
+</div>
+
+<script>
+const OBJ=[
+ {t:"It's too expensive",o:"That's more than I was expecting to spend.",r:"Totally fair, it's a real investment. Can I ask: is it the number itself, or whether you're sure it'll actually work for you?",w:"This separates a budget problem from a belief problem. Most price objections are really doubt about results."},
+ {t:"I need to think about it",o:"I need to think about it.",r:"Of course. Usually when someone says that, there's one part they're still unsure about. What's the part you'd be thinking over?",w:"It brings the hidden concern into the open while we're still on the call, so I'm not chasing it by text for a week."},
+ {t:"Ask my partner",o:"I'll need to talk to my partner first.",r:"That makes sense, it's a decision you make together. If it were just you, would you be in? And what do you think they'll ask?",w:"This confirms the prospect's own commitment, then prepares them to explain it at home. Better still, get the partner on a follow-up call."},
+ {t:"Bad timing",o:"Now's not the right time.",r:"Understood. When you say that, what changes in three months that makes it easier? And what does it cost to stay where you are until then?",w:"Moves the conversation from 'later' to the real cost of waiting, using what they told me in discovery."},
+ {t:"Tried it before",o:"I've tried coaching before and it didn't work.",r:"I appreciate you telling me. What was missing last time? I'd rather show you how this is different than ask you to just trust me.",w:"Turns a past failure into a list of what they need, then I show how the offer covers each point."}
+];
+const tabs=document.getElementById('tabs');
+function show(i){
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  document.getElementById('obj').textContent='"'+OBJ[i].o+'"';
+  document.getElementById('resp').textContent=OBJ[i].r;
+  document.getElementById('why').textContent='Why it works: '+OBJ[i].w;
+}
+OBJ.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.id='obj-'+i;b.setAttribute('role','tab');b.textContent=x.t;b.onclick=()=>show(i);tabs.appendChild(b)});
+show(0);
+document.getElementById('copy').addEventListener('click',()=>{
+  const txt=document.getElementById('email').textContent, msg=document.getElementById('copied');
+  navigator.clipboard.writeText(txt).then(()=>msg.textContent='Email copied').catch(()=>{
+    const r=document.createRange();r.selectNodeContents(document.getElementById('email'));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Selected. Press Ctrl/Cmd+C';});
+});
+</script>
